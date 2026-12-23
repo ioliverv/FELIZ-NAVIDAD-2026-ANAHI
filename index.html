@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#6b1020" />
+    <meta
+      name="description"
+      content="Nuestra primera Navidad juntos, mi preciosa. Hice esta tarjeta con todo mi cariño para ti. — Oliver"
+    />
+    <meta name="author" content="Oliver" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:url" content="https://ioliverv.github.io/FELIZ-NAVIDAD-2026-ANAHI/" />
+    <meta property="og:title" content="Feliz Navidad, Anahí ♥" />
+    <meta
+      property="og:description"
+      content="Nuestra primera Navidad juntos, mi preciosa. Hice esta tarjeta 3D con todo mi amor para ti. — Oliver"
+    />
+    <meta
+      property="og:image"
+      content="https://ioliverv.github.io/FELIZ-NAVIDAD-2026-ANAHI/images/og-navidad-anahi.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="Feliz Navidad, Anahí — De Oliver" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Feliz Navidad, Anahí ♥" />
+    <meta
+      name="twitter:description"
+      content="Nuestra primera Navidad juntos, mi preciosa. Hice esta tarjeta 3D con todo mi amor para ti. — Oliver"
+    />
+    <meta
+      name="twitter:image"
+      content="https://ioliverv.github.io/FELIZ-NAVIDAD-2026-ANAHI/images/og-navidad-anahi.jpg"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234b0815'/%3E%3Cpath d='M32 10l4.5 14 14.5 4.5-14.5 4.5L32 47l-4.5-14L13 28.5 27.5 24z' fill='%23f0cf82'/%3E%3C/svg%3E"
+    />
+    <title>Feliz Navidad, Anahí ♥</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Limelight&family=Abril+Fatface&family=Alfa+Slab+One&family=Baloo+2:wght@700;800&family=Josefin+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat&family=Kalam&family=Patrick+Hand&family=Shadows+Into+Light&family=Indie+Flower&family=Gloria+Hallelujah&family=Permanent+Marker&family=Homemade+Apple&family=Reenie+Beanie&family=Covered+By+Your+Grace&family=Rock+Salt&family=Nothing+You+Could+Do&family=Just+Another+Hand&family=Sacramento&display=swap"
+    />
+    <link rel="stylesheet" href="css/stage.css?v=anahi-navidad-20" />
+    <link rel="stylesheet" href="css/navigation.css?v=anahi-navidad-11" />
+    <link rel="stylesheet" href="css/signing.css?v=anahi-navidad-15" />
+    <link rel="stylesheet" href="css/dialogs.css?v=anahi-navidad-8" />
+    <link rel="stylesheet" href="css/responsive.css?v=anahi-navidad-20" />
+  </head>
+  <body>
+    <!-- Pure black preloader shown while 3D scene & fonts initialize so nothing looks frozen -->
+    <div id="boot-screen" role="status" aria-live="polite">
+      <div class="boot-inner">
+        <svg class="boot-star" viewBox="0 0 24 24" width="20" height="20" fill="#f0cf82" aria-hidden="true">
+          <path d="M12 1l2.2 6.8L21 10l-6.8 2.2L12 19l-2.2-6.8L3 10l6.8-2.2z" />
+        </svg>
+        <p class="boot-kicker">Para Anahí</p>
+        <p class="boot-msg" id="boot-msg">Hoy te espera una carta solo para ti…</p>
+        <div class="boot-track" aria-hidden="true"><span class="boot-fill"></span></div>
+      </div>
+    </div>
+    <canvas id="gl" aria-label="Una tarjeta navideña tridimensional sobre nieve para Anahí"></canvas>
+    <div id="intro-veil" aria-hidden="true"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <canvas id="ink" hidden></canvas>
+    <canvas id="ui" hidden></canvas>
+    <textarea
+      id="ta"
+      hidden
+      spellcheck="false"
+      autocapitalize="sentences"
+      autocomplete="off"
+      aria-label="Tu mensaje"
+      maxlength="400"
+    ></textarea>
+    <div id="flatcard" hidden>
+      <div>
+        <span class="fc-ornament" aria-hidden="true">✦</span>
+        <h1>Feliz Navidad, Anahí</h1>
+        <p>Este dispositivo no muestra la vista 3D, pero aún puedes leer y firmar los mensajes.</p>
+      </div>
+    </div>
+    <header id="hero-greeting" aria-live="polite">
+      <div class="hg-rule" aria-hidden="true">
+        <i></i>
+        <span class="hg-holly">
+          <svg viewBox="0 0 36 18" width="28" height="14" fill="none">
+            <path d="M17 9 C13 3, 6 2, 2 7 C5 8, 6 12, 3 14 C8 15, 14 12, 17 9 Z" fill="#1e5c40" />
+            <path d="M19 9 C23 3, 30 2, 34 7 C31 8, 30 12, 33 14 C28 15, 22 12, 19 9 Z" fill="#1e5c40" />
+            <circle cx="18" cy="8.5" r="2.8" fill="#a8182e" />
+            <circle cx="15.2" cy="11.2" r="2.4" fill="#c22038" />
+            <circle cx="20.8" cy="11.2" r="2.4" fill="#b31930" />
+          </svg>
+        </span>
+        <i></i>
+      </div>
+      <h1 class="hg-title">Feliz Navidad, Anahí</h1>
+      <p class="hg-sub">Nuestra primera Navidad juntos · con todo mi cariño</p>
+    </header>
+    <div id="top">
+      <span id="status" role="status"></span>
+      <div class="top-actions">
+        <button id="music-toggle" class="pill music-btn" type="button" aria-pressed="false" aria-label="Reproducir música" title="Reproducir música">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-lbl">Música</span>
+        </button>
+      </div>
+    </div>
+    <div id="dock">
+      <div id="preview" hidden>
+        <p id="preview-text"></p>
+        <button id="preview-x">Salir de vista previa</button>
+      </div>
+      <div id="notice" hidden>
+        <p id="notice-text"></p>
+        <button id="notice-how">Cómo funciona</button
+        ><button id="notice-x" aria-label="Cerrar aviso">Cerrar</button>
+      </div>
+      <span id="count" hidden></span>
+      <div class="pager" id="cpager" hidden>
+        <button id="cp-prev" class="icon" aria-label="Página anterior">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14 6l-6 6 6 6" />
+          </svg></button
+        ><span id="cp-label">Página 1</span
+        ><button id="cp-next" class="icon" aria-label="Página siguiente">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M10 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+      <div class="btns">
+        <button id="b-open" class="cta">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="13" rx="2" />
+            <path d="M12 8v13M3 12h18" />
+            <path d="M12 8c-1.5-3-5-3-5-1s3.5 1 5 1c1.5 0 5 1 5-1s-3.5-2-5 1z" />
+          </svg>
+          <span>Abrir tarjeta</span>
+        </button>
+        <button id="b-sign" class="cta" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span>Firmar tarjeta</span>
+        </button>
+        <button id="b-encore" class="sec" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.1 6.4L20.5 10l-6.4 2.1L12 18.5l-2.1-6.4L3.5 10l6.4-1.6z" />
+          </svg>
+          <span>¡Más magia!</span>
+        </button>
+        <button id="b-close" class="sec" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          <span>Cerrar</span>
+        </button>
+      </div>
+    </div>
+    <div id="hint" hidden role="status"></div>
+    <div id="bar" hidden></div>
+    <div id="tip" hidden></div>
+    <div id="toast" hidden role="status"></div>
+    <div id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <section>
+        <button id="panel-x" class="icon close" aria-label="Cerrar">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <h2 id="how-title">Para ti, Anahí</h2>
+        <ol>
+          <li>
+            Abre la tarjeta para descubrir la escena 3D. Puedes moverla despacio para ver cada
+            detalle desde distintos ángulos y tocar el árbol, el gorro del oso o el botón
+            <strong>¡Más magia!</strong>.
+          </li>
+          <li>
+            La carta ya viene escrita para ti con mucho cariño. Toca
+            <strong>Leer / responder</strong> para verla de cerca y leer cada mensaje.
+          </li>
+          <li>
+            Si quieres, también puedes escribir o dibujar una respuesta sobre el papel, cambiar el
+            tipo de letra o elegir tinta dorada y plateada.
+          </li>
+        </ol>
+        <div id="how-owner" hidden>
+          <h3>Para quien administra la tarjeta</h3>
+          <p>
+            Comparte esta tarjeta con permisos de colaboración para que todos puedan firmar. Como
+            editor también puedes borrar cualquier nota.
+          </p>
+          <p>Ocasión:</p>
+          <div id="how-occ" class="chips"></div>
+          <p style="margin-top: 12px">Ver la tarjeta como otra persona:</p>
+          <div id="how-as">
+            <button data-as="me">Tú mismo</button><button data-as="signer">Colaborador</button
+            ><button data-as="viewer">Solo lectura</button
+            ><button data-as="outside">Externo</button
+            ><button data-as="signedout">Sin sesión</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="picker" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title">
+      <section>
+        <h2 id="picker-title">¿Cuál es la ocasión?</h2>
+        <p>
+          Elige un diseño para esta tarjeta. Todos verán el mismo, y podrás cambiarlo luego en
+          ¿Cómo firmar?.
+        </p>
+        <div id="picker-list"></div>
+      </section>
+    </div>
+    <div id="loading" data-step="1">
+      <div class="load-stage">
+        <div class="load-card" id="intro-card-1">
+        <!-- Lush satin gift ribbon wrapping subtly across top -->
+        <div class="lc-ribbon-h" aria-hidden="true"></div>
+        <!-- Sculptural crimson satin bow ("moño") with gold stitching & holly berries -->
+        <svg class="lc-bow" viewBox="0 0 260 116" aria-hidden="true">
+          <defs>
+            <linearGradient id="bowRedL" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e33852" />
+              <stop offset="48%" stop-color="#ad162e" />
+              <stop offset="100%" stop-color="#6c0a19" />
+            </linearGradient>
+            <linearGradient id="bowRedR" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e33852" />
+              <stop offset="48%" stop-color="#ad162e" />
+              <stop offset="100%" stop-color="#6c0a19" />
+            </linearGradient>
+            <linearGradient id="bowDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7c0d20" />
+              <stop offset="100%" stop-color="#480612" />
+            </linearGradient>
+            <linearGradient id="bowKnot" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ea455e" />
+              <stop offset="50%" stop-color="#a8132b" />
+              <stop offset="100%" stop-color="#650918" />
+            </linearGradient>
+            <linearGradient id="bowGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff0c2" />
+              <stop offset="55%" stop-color="#dfb152" />
+              <stop offset="100%" stop-color="#a67a24" />
+            </linearGradient>
+            <filter id="bowShadow" x="-18%" y="-20%" width="136%" height="150%">
+              <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#3c050f" flood-opacity="0.38" />
+            </filter>
+          </defs>
+          <g filter="url(#bowShadow)">
+            <!-- Hanging curling ribbon tails -->
+            <path d="M120 52 C108 74, 88 90, 62 104 L76 96 L84 110 C104 94, 120 76, 130 56 Z" fill="url(#bowRedL)" />
+            <path d="M140 52 C152 74, 172 90, 198 104 L184 96 L176 110 C156 94, 140 76, 130 56 Z" fill="url(#bowRedR)" />
+            <!-- Gold stitched edges on tails -->
+            <path d="M122 55 C110 74, 93 89, 71 100" fill="none" stroke="url(#bowGold)" stroke-width="1.2" opacity="0.85" />
+            <path d="M138 55 C150 74, 167 89, 189 100" fill="none" stroke="url(#bowGold)" stroke-width="1.2" opacity="0.85" />
+            <!-- Inner shadow folds behind loops -->
+            <ellipse cx="90" cy="48" rx="34" ry="15" transform="rotate(-14 90 48)" fill="url(#bowDark)" />
+            <ellipse cx="170" cy="48" rx="34" ry="15" transform="rotate(14 170 48)" fill="url(#bowDark)" />
+            <!-- Outer plush satin loops -->
+            <path d="M128 46 C108 16, 46 6, 36 32 C26 56, 78 68, 126 52 Z" fill="url(#bowRedL)" />
+            <path d="M132 46 C152 16, 214 6, 224 32 C234 56, 182 68, 134 52 Z" fill="url(#bowRedR)" />
+            <!-- Satin sheen highlight strokes -->
+            <path d="M114 38 C92 18, 56 16, 46 31" fill="none" stroke="rgba(255,232,235,0.48)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M146 38 C168 18, 204 16, 214 31" fill="none" stroke="rgba(255,232,235,0.48)" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Gold hairline trim along outer loops -->
+            <path d="M126 46 C107 19, 50 11, 41 33 C33 52, 81 63, 124 50" fill="none" stroke="url(#bowGold)" stroke-width="1.35" opacity="0.88" />
+            <path d="M134 46 C153 19, 210 11, 219 33 C227 52, 179 63, 136 50" fill="none" stroke="url(#bowGold)" stroke-width="1.35" opacity="0.88" />
+            <!-- Small upper secondary puff loops -->
+            <path d="M128 45 C112 28, 80 28, 76 42 C72 52, 102 56, 126 50 Z" fill="#8b1024" opacity="0.55" />
+            <path d="M132 45 C148 28, 180 28, 184 42 C188 52, 158 56, 134 50 Z" fill="#8b1024" opacity="0.55" />
+            <!-- Tiny touch of holly green peeking under the knot -->
+            <path d="M126 50 C114 60, 104 68, 96 66 C100 60, 102 55, 114 48 Z" fill="#1d5b40" />
+            <path d="M134 50 C146 60, 156 68, 164 66 C160 60, 158 55, 146 48 Z" fill="#1d5b40" />
+            <!-- Center velvet knot with golden edge ring -->
+            <rect x="114" y="31" width="32" height="30" rx="10" fill="url(#bowKnot)" stroke="url(#bowGold)" stroke-width="1.6" />
+            <path d="M120 36 C126 33, 134 33, 140 36" fill="none" stroke="rgba(255,235,238,0.55)" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Tiny glistening gold bead berries -->
+            <circle cx="130" cy="60" r="3.4" fill="url(#bowGold)" />
+          </g>
+        </svg>
+
+        <!-- Double letterpress inner frame -->
+        <div class="lc-inner-frame" aria-hidden="true"></div>
+
+        <!-- Delicate hanging ornament baubles peeking inside upper corners -->
+        <svg class="lc-bauble lb-left" viewBox="0 0 36 82" aria-hidden="true">
+          <line x1="18" y1="0" x2="18" y2="42" stroke="#d9ae54" stroke-width="1.3" />
+          <rect x="13" y="40" width="10" height="6" rx="1.5" fill="#d9ae54" />
+          <circle cx="18" cy="62" r="16" fill="#b31830" />
+          <path d="M9 56 Q18 65 27 56" fill="none" stroke="#f7dfa0" stroke-width="1.3" />
+          <circle cx="13" cy="55" r="4" fill="rgba(255,244,244,0.42)" />
+        </svg>
+        <svg class="lc-bauble lb-right" viewBox="0 0 36 66" aria-hidden="true">
+          <line x1="18" y1="0" x2="18" y2="28" stroke="#d9ae54" stroke-width="1.3" />
+          <rect x="13" y="26" width="10" height="6" rx="1.5" fill="#d9ae54" />
+          <circle cx="18" cy="48" r="15" fill="#e6c06d" />
+          <path d="M9 42 Q18 51 27 42" fill="none" stroke="#fff9eb" stroke-width="1.3" />
+          <circle cx="13" cy="41" r="4" fill="rgba(255,255,255,0.52)" />
+        </svg>
+
+        <!-- Decorative golden filigree corners with subtle holly berries -->
+        <svg class="lc-corner lc-tl" viewBox="0 0 54 54" aria-hidden="true">
+          <path d="M2,34 Q2,2 34,2" fill="none" stroke="#c99a3e" stroke-width="1.5" />
+          <path d="M8,32 Q8,8 32,8" fill="none" stroke="#9c162b" stroke-width="0.85" opacity="0.6" />
+          <circle cx="34" cy="2" r="2.2" fill="#c99a3e" />
+          <circle cx="2" cy="34" r="2.2" fill="#c99a3e" />
+        </svg>
+        <svg class="lc-corner lc-tr" viewBox="0 0 54 54" aria-hidden="true">
+          <path d="M20,2 Q52,2 52,34" fill="none" stroke="#c99a3e" stroke-width="1.5" />
+          <path d="M22,8 Q46,8 46,32" fill="none" stroke="#9c162b" stroke-width="0.85" opacity="0.6" />
+          <circle cx="20" cy="2" r="2.2" fill="#c99a3e" />
+          <circle cx="52" cy="34" r="2.2" fill="#c99a3e" />
+        </svg>
+        <svg class="lc-corner lc-bl" viewBox="0 0 54 54" aria-hidden="true">
+          <path d="M2,20 Q2,52 34,52" fill="none" stroke="#c99a3e" stroke-width="1.5" />
+          <path d="M8,22 Q8,46 32,46" fill="none" stroke="#9c162b" stroke-width="0.85" opacity="0.6" />
+          <circle cx="2" cy="20" r="2.2" fill="#c99a3e" />
+          <circle cx="34" cy="52" r="2.2" fill="#c99a3e" />
+          <!-- Tiny holly accent -->
+          <path d="M13 41 C7 36, 5 30, 10 27 C12 31, 14 35, 13 41 Z" fill="#1e5c40" />
+          <circle cx="13" cy="41" r="2.6" fill="#a8182e" />
+          <circle cx="17" cy="43" r="2.2" fill="#c42038" />
+        </svg>
+        <svg class="lc-corner lc-br" viewBox="0 0 54 54" aria-hidden="true">
+          <path d="M20,52 Q52,52 52,20" fill="none" stroke="#c99a3e" stroke-width="1.5" />
+          <path d="M22,46 Q46,46 46,22" fill="none" stroke="#9c162b" stroke-width="0.85" opacity="0.6" />
+          <circle cx="52" cy="20" r="2.2" fill="#c99a3e" />
+          <circle cx="20" cy="52" r="2.2" fill="#c99a3e" />
+          <path d="M41 41 C47 36, 49 30, 44 27 C42 31, 40 35, 41 41 Z" fill="#1e5c40" />
+          <circle cx="41" cy="41" r="2.6" fill="#a8182e" />
+          <circle cx="37" cy="43" r="2.2" fill="#c42038" />
+        </svg>
+
+        <div class="load-emblem" aria-hidden="true">
+          <span class="le-line"></span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="#c99a3e">
+            <path d="M12 1l2.2 6.8L21 10l-6.8 2.2L12 19l-2.2-6.8L3 10l6.8-2.2z" />
+          </svg>
+          <span class="le-tag">25 de Diciembre</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="#c99a3e">
+            <path d="M12 1l2.2 6.8L21 10l-6.8 2.2L12 19l-2.2-6.8L3 10l6.8-2.2z" />
+          </svg>
+          <span class="le-line"></span>
+        </div>
+
+        <p class="load-eyebrow">Para mi persona favorita</p>
+        <h1>Feliz Navidad, Anahí</h1>
+        <p class="load-msg">
+          Nuestra primera Navidad juntos, mi preciosa.<br />
+          Quise guardarte un pedacito de magia aquí.
+        </p>
+        <p class="load-from">— Con todo mi amor, Oliver ♥</p>
+
+        <div class="load-cta-slot">
+            <button id="load-enter" class="cta load-enter" type="button">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              <span>Abrir carta</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- These classic scripts share declarations; preserve this order and keep main.js last. -->
+    <script src="js/scope/variables.js"></script>
+    <script src="js/scope/three-functions-01.js"></script>
+    <script src="js/scope/three-functions-02.js"></script>
+    <script src="js/scope/three-functions-03.js"></script>
+    <script src="js/scope/three-functions-04.js"></script>
+    <script src="js/scope/three-functions-05.js"></script>
+    <script src="js/scope/postprocessing-functions.js"></script>
+    <script src="js/scope/card-functions-01.js?v=anahi-navidad-14"></script>
+    <script src="js/scope/card-functions-02.js"></script>
+    <script src="js/scope/card-functions-03.js?v=anahi-navidad-23"></script>
+    <script src="js/scope/card-functions-04.js"></script>
+    <script src="js/scope/card-functions-05.js"></script>
+    <script src="js/scope/card-functions-06.js"></script>
+    <script src="js/scope/editor-functions.js?v=anahi-navidad-22"></script>
+    <script src="js/engine/engine-01.js"></script>
+    <script src="js/vendor/three-core.js"></script>
+    <script src="js/postprocessing/postprocessing-01.js"></script>
+    <script src="js/vendor/postprocessing-effects.js"></script>
+    <script src="js/postprocessing/postprocessing-02.js"></script>
+    <script src="js/vendor/postprocessing-renderer.js"></script>
+    <script src="js/card/card-01.js?v=anahi-navidad-15"></script>
+    <script src="js/editor/editor-01.js?v=anahi-navidad-18"></script>
+    <script src="js/main.js?v=anahi-navidad-22"></script>
+    <audio id="bg-music" src="audio/musica-navidad.mp3?v=anahi-navidad-11" preload="auto" loop playsinline></audio>
+    <script src="js/snow.js?v=anahi-navidad-14"></script>
+    <script src="js/music.js?v=anahi-navidad-16"></script>
+  </body>
+</html>

@@ -1,0 +1,305 @@
+/* Tablets (portrait & landscape) */
+@media (min-width: 561px) and (max-width: 1024px) {
+  .load-card {
+    width: min(620px, 88vw);
+  }
+  #hero-greeting {
+    top: calc(env(safe-area-inset-top, 0px) + clamp(28px, 4vh, 46px));
+  }
+  .cta,
+  .sec,
+  .pill,
+  #bar.gift .primary {
+    min-height: 44px;
+  }
+}
+
+/* Portrait phones & small screens */
+@media (max-width: 560px) {
+  #hero-greeting {
+    top: calc(env(safe-area-inset-top, 0px) + 50px);
+    width: calc(100% - 24px);
+    padding: 4px 10px 6px;
+  }
+  .hg-title {
+    font-size: clamp(34px, 9.8vw, 48px);
+  }
+  .hg-sub {
+    font-size: 13.5px;
+  }
+  #dock {
+    gap: 8px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+  .btns {
+    max-width: 100%;
+    gap: 7px;
+  }
+  .btns:has(.cta:not([hidden]), .sec:not([hidden])) {
+    flex-wrap: wrap;
+  }
+  #notice,
+  #preview {
+    width: calc(100% - 28px);
+    box-sizing: border-box;
+  }
+  #panel,
+  #picker {
+    padding: 8px;
+  }
+  #panel section,
+  #picker section {
+    max-height: calc(100dvh - 16px);
+  }
+  #picker-list button {
+    gap: 10px;
+  }
+  #picker-list img {
+    width: 92px;
+    height: 58px;
+  }
+  #bar {
+    width: calc(100% - 12px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  }
+  #bar.gift {
+    width: auto;
+    max-width: calc(100% - 24px);
+  }
+  #bar .row {
+    flex-wrap: nowrap;
+  }
+  #bar .row.sub {
+    flex-wrap: wrap;
+  }
+  #bar .seg button span {
+    display: none;
+  }
+  #bar .seg button {
+    padding: 8px 12px;
+  }
+  .fontbtn {
+    min-width: 140px;
+  }
+  #bar .primary {
+    padding: 10px 14px;
+  }
+  #bar.gift .primary {
+    padding: 11px 22px;
+    min-height: 44px;
+  }
+  #loading {
+    padding: max(48px, calc(env(safe-area-inset-top, 0px) + 42px)) 14px
+      max(18px, env(safe-area-inset-bottom, 0px));
+  }
+  .load-card {
+    padding: 48px 18px 26px;
+  }
+  .lc-bow {
+    top: -42px;
+    width: 176px;
+  }
+  .lc-bauble {
+    width: 22px;
+  }
+  .lb-left { left: 16px; }
+  .lb-right { right: 16px; }
+  .cta {
+    font-size: 13.5px;
+    padding: 11px 16px;
+    gap: 6px;
+    min-height: 42px;
+  }
+  .sec {
+    padding: 11px 13px;
+    font-size: 12.5px;
+    gap: 5px;
+    min-height: 42px;
+  }
+  #how span,
+  .music-btn .music-lbl {
+    display: none;
+  }
+  #how,
+  .music-btn {
+    padding: 8px;
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+  }
+  .fonts button small {
+    display: none;
+  }
+  .fonts button {
+    height: 44px;
+  }
+}
+
+/* Very narrow phones (320px - 380px) */
+@media (max-width: 380px) {
+  .load-card {
+    padding: 44px 14px 22px;
+  }
+  .lc-bow {
+    top: -36px;
+    width: 152px;
+  }
+  .lc-bauble {
+    width: 18px;
+  }
+  #loading h1 {
+    font-size: clamp(34px, 9.8vw, 44px);
+  }
+  .load-msg {
+    font-size: 13.5px;
+  }
+  .load-from {
+    margin-bottom: 18px;
+    font-size: 14.5px;
+  }
+  .btns {
+    gap: 6px;
+  }
+  .cta {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+  .sec {
+    padding: 10px 11px;
+    font-size: 12px;
+  }
+}
+
+/* Landscape phones & short viewports */
+@media (max-height: 540px) {
+  #loading {
+    overflow-y: auto;
+    padding: max(36px, calc(env(safe-area-inset-top, 0px) + 30px)) 16px
+      max(14px, env(safe-area-inset-bottom, 0px));
+  }
+  .load-stage {
+    width: min(560px, 100%);
+  }
+  .load-card {
+    padding: 36px 24px 20px;
+    border-radius: 18px;
+  }
+  .lc-bow {
+    top: -32px;
+    width: 146px;
+  }
+  .lc-bauble {
+    width: 18px;
+    top: 7px;
+  }
+  .lc-inner-frame {
+    inset: 11px;
+  }
+  .load-emblem {
+    margin-bottom: 5px;
+  }
+  .load-eyebrow {
+    margin-bottom: 2px;
+    font-size: 13px;
+  }
+  #loading h1 {
+    font-size: clamp(32px, 7.6vh, 46px);
+    margin-bottom: 6px;
+  }
+  .load-msg {
+    font-size: 13.5px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .load-from {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .load-cta-slot {
+    min-height: 40px;
+  }
+  #hero-greeting {
+    top: calc(env(safe-area-inset-top, 0px) + 8px);
+    padding: 2px 12px;
+  }
+  .hg-rule {
+    margin-bottom: 2px;
+  }
+  .hg-title {
+    font-size: clamp(26px, 7vh, 40px);
+  }
+  .hg-sub {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  #top {
+    padding-top: 8px;
+  }
+  #dock {
+    gap: 6px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  }
+  #count {
+    padding: 4px 11px;
+    font-size: 11.5px;
+  }
+  .cta {
+    padding: 9px 18px;
+    font-size: 13.5px;
+  }
+  .sec {
+    padding: 9px 14px;
+    font-size: 12.5px;
+  }
+  #bar {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+  }
+  #bar.gift .primary {
+    padding: 8px 18px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-height: 410px) {
+  .load-card {
+    padding: 30px 20px 16px;
+  }
+  .lc-bow {
+    top: -26px;
+    width: 126px;
+  }
+  .lc-bauble {
+    display: none;
+  }
+  .load-emblem {
+    display: none;
+  }
+  #loading h1 {
+    font-size: clamp(28px, 7.5vh, 38px);
+  }
+  .hg-sub {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #boot-screen,
+  .boot-star,
+  .boot-fill,
+  #intro-veil,
+  #gl,
+  #loading,
+  .load-card,
+  .lc-bow,
+  .load-emblem,
+  .load-eyebrow,
+  #loading h1,
+  .load-msg,
+  .load-from,
+  .load-cta-slot,
+  .load-enter,
+  .music-btn.playing .eq i {
+    animation: none !important;
+    transition: none !important;
+  }
+}

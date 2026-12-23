@@ -1,0 +1,157 @@
+/* how signing works */
+#panel {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: rgba(6, 5, 12, 0.6);
+  display: grid;
+  place-items: center;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px
+    max(16px, env(safe-area-inset-left, 0px));
+  -webkit-user-select: text;
+  user-select: text;
+}
+#panel section {
+  color-scheme: dark;
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.7);
+  box-sizing: border-box;
+}
+#panel h2 {
+  font: 600 24px/1.15 var(--display);
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+#panel h3 {
+  font: 600 12px/1 var(--ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 18px 0 8px;
+}
+#panel ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 9px;
+}
+#panel p {
+  margin: 0 0 10px;
+}
+#panel .close {
+  float: right;
+  margin: -6px -6px 0 8px;
+}
+#how-as,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#how-as button,
+.chips button {
+  padding: 8px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+#how-as button.on,
+.chips button.on {
+  background: var(--cream);
+  color: #6b1020;
+  border-color: var(--cream);
+}
+#picker {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px
+    max(16px, env(safe-area-inset-left, 0px));
+  background: #0d0b14;
+}
+#picker section {
+  color-scheme: dark;
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-sizing: border-box;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.7);
+}
+#picker h2 {
+  font: 400 24px/1.1 var(--display);
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  margin: 0 0 8px;
+}
+#picker p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+#picker-list {
+  display: grid;
+  gap: 8px;
+}
+#picker-list button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 8px 14px 8px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+#picker-list button:hover {
+  background: var(--panel2);
+  border-color: var(--gold);
+}
+#picker-list b {
+  font: 400 18px/1.2 var(--display);
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+#picker-list span {
+  font-size: 13px;
+  color: var(--muted);
+}
+#picker-list img {
+  width: 116px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex: none;
+  background: #2a2648;
+}
+#picker-list div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#flatcard {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+}
+#flatcard h1 {
+  font: 400 clamp(30px, 7vw, 60px) / 1.05 var(--display);
+  color: var(--gold);
+  margin: 0 0 10px;
+}
