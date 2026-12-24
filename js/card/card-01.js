@@ -553,7 +553,7 @@ var T1 = Xi(() => {
       flap1: "UN DESEO PARA TI",
       flap2: "abre la carta y deja tu mensaje con cariño",
       sheetTitle: "FELIZ NAVIDAD, ANAHÍ",
-      sheetSub: "Nuestra primera Navidad juntos · Escrita con todo mi amor",
+      sheetSub: "25 de diciembre · Para ti ♥",
     }));
   Fo = {
     title: Pn.title,
@@ -617,7 +617,7 @@ var T1 = Xi(() => {
       shapeColor: 0xfff8ef,
     },
     ui: {
-      encore: "¡Más magia!",
+      encore: "Sorpresa",
       sample: "Feliz Navidad, Anahí",
       vars: {
         load1: "#8a1529",

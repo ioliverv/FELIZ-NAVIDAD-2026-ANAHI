@@ -367,7 +367,7 @@ var b3 = Ix(() => {
       p.hidden = !G || !!n.flat;
       let K = c.count,
         re = Lt("count");
-      ((re.hidden = !G || !K),
+      ((re.hidden = giftMode() || !G || !K),
         (re.textContent =
           ms.id === "birthday" && l.docs.has("oliver")
             ? c.mineCount

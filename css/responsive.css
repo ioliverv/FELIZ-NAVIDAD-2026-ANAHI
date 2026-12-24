@@ -218,6 +218,12 @@
   .load-cta-slot {
     min-height: 40px;
   }
+  .load-note {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 11px;
+    line-height: 1.38;
+  }
   #hero-greeting {
     top: calc(env(safe-area-inset-top, 0px) + 8px);
     padding: 2px 12px;
@@ -298,6 +304,7 @@
   .load-from,
   .load-cta-slot,
   .load-enter,
+  .load-note,
   .music-btn.playing .eq i {
     animation: none !important;
     transition: none !important;
