@@ -553,7 +553,7 @@ var T1 = Xi(() => {
       flap1: "UN DESEO PARA TI",
       flap2: "abre la carta y deja tu mensaje con cariño",
       sheetTitle: "FELIZ NAVIDAD, ANAHÍ",
-      sheetSub: "25 de diciembre · Para ti ♥",
+      sheetSub: "25 de diciembre · Para Anahí, con amor ♥",
     }));
   Fo = {
     title: Pn.title,
